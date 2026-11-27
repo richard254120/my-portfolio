@@ -11,8 +11,8 @@
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <script type="module" crossorigin src="/assets/index-N2qXYOWw.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-ktv9PfqT.css">
+  <script type="module" crossorigin src="/assets/index-rkuF5gKo.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CA1a5d3T.css">
 </head>
 <body class="cyber-theme">
 
@@ -37,12 +37,12 @@
                 </li>
                 <li role="presentation">
                     <button type="button" role="tab" aria-selected="false" aria-controls="tab-experience" id="nav-experience" class="nav-link tab-btn" data-tab="experience">
-                        <span class="nav-num">02.</span>EXPERIENCE &amp; CERTS
+                        <span class="nav-num">02.</span>EXPERIENCE
                     </button>
                 </li>
                 <li role="presentation">
                     <button type="button" role="tab" aria-selected="false" aria-controls="tab-skills" id="nav-skills" class="nav-link tab-btn" data-tab="skills">
-                        <span class="nav-num">03.</span>SKILLS &amp; TOOLS
+                        <span class="nav-num">03.</span>SKILLS
                     </button>
                 </li>
                 <li role="presentation">
@@ -51,20 +51,31 @@
                     </button>
                 </li>
                 <li role="presentation">
+                    <button type="button" role="tab" aria-selected="false" aria-controls="tab-events" id="nav-events" class="nav-link tab-btn" data-tab="events">
+                        <span class="nav-num">05.</span>EVENTS
+                    </button>
+                </li>
+                <li role="presentation">
                     <button type="button" role="tab" aria-selected="false" aria-controls="tab-terminal" id="nav-terminal" class="nav-link tab-btn" data-tab="terminal">
-                        <span class="nav-num">05.</span>TERMINAL
+                        <span class="nav-num">06.</span>TERMINAL
                     </button>
                 </li>
                 <li role="presentation">
                     <button type="button" role="tab" aria-selected="false" aria-controls="tab-contact" id="nav-contact" class="nav-link tab-btn" data-tab="contact">
-                        <span class="nav-num">06.</span>CONTACT
+                        <span class="nav-num">07.</span>CONTACT
                     </button>
                 </li>
             </ul>
         </nav>
-        <div class="hud-status">
-            <span class="status-indicator online"></span>
-            <span class="status-text">SECURE_NODE_ONLINE</span>
+        <div class="hud-controls">
+            <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="Switch between light and dark mode" aria-pressed="false">
+                <i class="fa-solid fa-sun" id="theme-icon"></i>
+                <span id="theme-label">LIGHT</span>
+            </button>
+            <div class="hud-status">
+                <span class="status-indicator online"></span>
+                <span class="status-text">SECURE_NODE_ONLINE</span>
+            </div>
         </div>
         <button class="mobile-nav-toggle" aria-label="Toggle navigation">
             <span class="bar"></span>
@@ -686,11 +697,192 @@
         </section>
 
         <!-- ========================================================
-             TAB 05: INTERACTIVE TERMINAL
+             TAB 05: EVENTS & COMMUNITY GALLERY
+             ======================================================== -->
+        <section id="tab-events" role="tabpanel" aria-labelledby="nav-events" class="section tab-panel">
+            <div class="section-header">
+                <h2 class="section-title"><span class="sec-num">05.</span> EVENTS &amp; COMMUNITY</h2>
+                <div class="header-line"></div>
+            </div>
+
+            <p class="events-intro">
+                Active participation across Kenya's developer, cybersecurity, and Web3 ecosystem — including <strong>DevFest Nairobi</strong>, <strong>Zcash East Africa</strong>, <strong>OKX &amp; Tether</strong>, <strong>Dev3Pack</strong>, and <strong>HackNight</strong> builder sessions.
+            </p>
+
+            <!-- Event Category Filter Tabs -->
+            <div class="inner-tab-bar" role="tablist" aria-label="Event Categories">
+                <button type="button" class="inner-tab-btn active" data-event-filter="all">ALL EVENTS (14)</button>
+                <button type="button" class="inner-tab-btn" data-event-filter="devfest">DEVFEST &amp; ZCASH</button>
+                <button type="button" class="inner-tab-btn" data-event-filter="okx">OKX &amp; TETHER</button>
+                <button type="button" class="inner-tab-btn" data-event-filter="hacknight">HACKNIGHT &amp; DEV3PACK</button>
+            </div>
+
+            <div class="events-gallery-grid">
+                <!-- DevFest & Zcash -->
+                <article class="event-card hud-panel" data-event-category="devfest">
+                    <div class="event-img-wrap">
+                        <img src="/assets/WhatsApp%20Image%202026-11-27%20at%2009.51.45-QX3t4XkH.jpeg" alt="Richard Oguda at DevFest Nairobi 2026 wearing Zcash East Africa shirt" loading="lazy">
+                        <span class="event-badge">DEVFEST &amp; ZCASH</span>
+                    </div>
+                    <div class="event-caption">
+                        <h3>DevFest Nairobi 2026 × Zcash East Africa</h3>
+                        <p>Representing Zcash East Africa ("Privacy is normal") at Google Developer Group's DevFest Nairobi.</p>
+                    </div>
+                </article>
+
+                <article class="event-card hud-panel" data-event-category="devfest">
+                    <div class="event-img-wrap">
+                        <img src="/assets/WhatsApp%20Image%202026-11-27%20at%2009.51.46-Cijrsgnx.jpeg" alt="DevFest Nairobi community selfie at iHUB" loading="lazy">
+                        <span class="event-badge">DEVFEST NAIROBI</span>
+                    </div>
+                    <div class="event-caption">
+                        <h3>DevFest Nairobi Community Meetup</h3>
+                        <p>Connecting with fellow engineers, security enthusiasts, and community builders at iHUB.</p>
+                    </div>
+                </article>
+
+                <article class="event-card hud-panel" data-event-category="devfest">
+                    <div class="event-img-wrap">
+                        <img src="/assets/WhatsApp%20Image%202026-11-27%20at%2009.51.47-D9nNR4P9.jpeg" alt="DevFest Nairobi 2026 group photo" loading="lazy">
+                        <span class="event-badge">DEVFEST NAIROBI</span>
+                    </div>
+                    <div class="event-caption">
+                        <h3>DevFest Nairobi 2026 Cohort</h3>
+                        <p>Group photo with GDG Nairobi attendees and speakers at the main Google for Developers hall.</p>
+                    </div>
+                </article>
+
+                <article class="event-card hud-panel" data-event-category="devfest">
+                    <div class="event-img-wrap">
+                        <img src="/assets/WhatsApp%20Image%202026-11-27%20at%2009.51.47(2)-BeXWfCRM.jpeg" alt="DevFest Nairobi panel session" loading="lazy">
+                        <span class="event-badge">DEVFEST NAIROBI</span>
+                    </div>
+                    <div class="event-caption">
+                        <h3>DevFest Technical Panel Session</h3>
+                        <p>Attending engineering and developer ecosystem panels during DevFest Nairobi.</p>
+                    </div>
+                </article>
+
+                <!-- OKX & Tether -->
+                <article class="event-card hud-panel" data-event-category="okx">
+                    <div class="event-img-wrap">
+                        <img src="/assets/WhatsApp%20Image%202026-11-27%20at%2009.51.40-XFsvgtlR.jpeg" alt="OKX and Tether campus event team" loading="lazy">
+                        <span class="event-badge cyan-badge">OKX &amp; TETHER</span>
+                    </div>
+                    <div class="event-caption">
+                        <h3>OKX × Tether Web3 Campus Event</h3>
+                        <p>With the OKX campus team exploring digital assets, stablecoin infrastructure, and Web3 adoption.</p>
+                    </div>
+                </article>
+
+                <article class="event-card hud-panel" data-event-category="okx">
+                    <div class="event-img-wrap">
+                        <img src="/assets/WhatsApp%20Image%202026-11-27%20at%2009.51.41-BtGOSTtz.jpeg" alt="Richard Oguda in OKX shirt at Tether backdrop" loading="lazy">
+                        <span class="event-badge cyan-badge">OKX &amp; TETHER</span>
+                    </div>
+                    <div class="event-caption">
+                        <h3>OKX Ambassador Spotlight</h3>
+                        <p>Representing OKX at the Tether Web3 &amp; blockchain education outreach event.</p>
+                    </div>
+                </article>
+
+                <article class="event-card hud-panel" data-event-category="okx">
+                    <div class="event-img-wrap">
+                        <img src="/assets/WhatsApp%20Image%202026-11-27%20at%2009.51.44-AN9BfG1G.jpeg" alt="OKX live market walkthrough on campus" loading="lazy">
+                        <span class="event-badge cyan-badge">OKX EVENT</span>
+                    </div>
+                    <div class="event-caption">
+                        <h3>OKX Campus Workshop Session</h3>
+                        <p>Presenting Web3 security, exchange fundamentals, and blockchain literacy to students.</p>
+                    </div>
+                </article>
+
+                <article class="event-card hud-panel" data-event-category="okx">
+                    <div class="event-img-wrap">
+                        <img src="/assets/WhatsApp%20Image%202026-11-27%20at%2009.51.45(1)-Cyx07o1S.jpeg" alt="OKX team at Meru University of Science and Technology" loading="lazy">
+                        <span class="event-badge cyan-badge">OKX @ MUST</span>
+                    </div>
+                    <div class="event-caption">
+                        <h3>OKX Outreach at Meru University</h3>
+                        <p>Full OKX campus team addressing students at Meru University of Science and Technology.</p>
+                    </div>
+                </article>
+
+                <!-- HackNight & Dev3Pack -->
+                <article class="event-card hud-panel" data-event-category="hacknight">
+                    <div class="event-img-wrap">
+                        <img src="/assets/WhatsApp%20Image%202026-11-27%20at%2009.51.48(1)-DwW9eAOU.jpeg" alt="Coding on laptop during HackNight and Dev3Pack session" loading="lazy">
+                        <span class="event-badge purple-event-badge">HACKNIGHT / DEV3PACK</span>
+                    </div>
+                    <div class="event-caption">
+                        <h3>Hands-On Builder Session</h3>
+                        <p>Deep-focus coding and debugging during campus HackNight &amp; Dev3Pack workshops.</p>
+                    </div>
+                </article>
+
+                <article class="event-card hud-panel" data-event-category="hacknight">
+                    <div class="event-img-wrap">
+                        <img src="/assets/WhatsApp%20Image%202026-11-27%20at%2009.51.49(1)-DgV74WCz.jpeg" alt="Evening HackNight coding session" loading="lazy">
+                        <span class="event-badge purple-event-badge">HACKNIGHT</span>
+                    </div>
+                    <div class="event-caption">
+                        <h3>Evening HackNight Sprint</h3>
+                        <p>Collaborative late-evening hacking, prototyping, and peer code reviews with student developers.</p>
+                    </div>
+                </article>
+
+                <article class="event-card hud-panel" data-event-category="hacknight">
+                    <div class="event-img-wrap">
+                        <img src="/assets/WhatsApp%20Image%202026-11-27%20at%2009.51.48-oD1u_IMQ.jpeg" alt="HackNight and Dev3Pack auditorium session" loading="lazy">
+                        <span class="event-badge purple-event-badge">DEV3PACK</span>
+                    </div>
+                    <div class="event-caption">
+                        <h3>Dev3Pack &amp; Tech Community Forum</h3>
+                        <p>Attending technical talks and Web3/security developer sessions on campus.</p>
+                    </div>
+                </article>
+
+                <article class="event-card hud-panel" data-event-category="hacknight">
+                    <div class="event-img-wrap">
+                        <img src="/assets/WhatsApp%20Image%202026-11-27%20at%2009.51.49-74fyVniB.jpeg" alt="Sui Campus Hacks delegation trip" loading="lazy">
+                        <span class="event-badge purple-event-badge">CAMPUS HACKS</span>
+                    </div>
+                    <div class="event-caption">
+                        <h3>Sui Campus Hacks Delegation</h3>
+                        <p>Traveling with fellow student builders for regional Web3 hackathon and builder meetups.</p>
+                    </div>
+                </article>
+
+                <article class="event-card hud-panel" data-event-category="hacknight">
+                    <div class="event-img-wrap">
+                        <img src="/assets/WhatsApp%20Image%202026-11-27%20at%2009.51.48(2)-C_lqnsCf.jpeg" alt="Developer community group outside campus" loading="lazy">
+                        <span class="event-badge purple-event-badge">DEV3PACK</span>
+                    </div>
+                    <div class="event-caption">
+                        <h3>Builder Community Cohort</h3>
+                        <p>Post-session group photo with student developers and Web3 builders.</p>
+                    </div>
+                </article>
+
+                <article class="event-card hud-panel" data-event-category="hacknight">
+                    <div class="event-img-wrap">
+                        <img src="/assets/WhatsApp%20Image%202026-11-27%20at%2009.51.47(1)-2sJZMFzL.jpeg" alt="Tech community visit at Kenya Methodist University" loading="lazy">
+                        <span class="event-badge purple-event-badge">CAMPUS TOUR</span>
+                    </div>
+                    <div class="event-caption">
+                        <h3>KeMU Campus Tech Visit</h3>
+                        <p>Inter-university tech community visit at Kenya Methodist University (KeMU).</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ========================================================
+             TAB 06: INTERACTIVE TERMINAL
              ======================================================== -->
         <section id="tab-terminal" role="tabpanel" aria-labelledby="nav-terminal" class="section tab-panel">
             <div class="section-header">
-                <h2 class="section-title"><span class="sec-num">05.</span> INTERACTIVE_SHELL</h2>
+                <h2 class="section-title"><span class="sec-num">06.</span> INTERACTIVE_SHELL</h2>
                 <div class="header-line"></div>
             </div>
 
@@ -725,11 +917,11 @@
         </section>
 
         <!-- ========================================================
-             TAB 06: CONTACT
+             TAB 07: CONTACT
              ======================================================== -->
         <section id="tab-contact" role="tabpanel" aria-labelledby="nav-contact" class="section tab-panel">
             <div class="section-header">
-                <h2 class="section-title"><span class="sec-num">06.</span> CONNECT_PORT</h2>
+                <h2 class="section-title"><span class="sec-num">07.</span> CONNECT_PORT</h2>
                 <div class="header-line"></div>
             </div>
 
@@ -868,6 +1060,21 @@
             <span>LOC: MIGORI, KENYA</span>
         </div>
     </footer>
+
+    <!-- Event Image Lightbox Modal -->
+    <div id="event-lightbox" class="event-lightbox" role="dialog" aria-modal="true" aria-label="Event photo preview">
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">&times;</button>
+        <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous photo"><i class="fa-solid fa-chevron-left"></i></button>
+        <div class="lightbox-content">
+            <img id="lightbox-img" src="" alt="">
+            <div class="lightbox-meta">
+                <span id="lightbox-badge" class="event-badge"></span>
+                <h3 id="lightbox-title"></h3>
+                <p id="lightbox-desc"></p>
+            </div>
+        </div>
+        <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next photo"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
 
 </body>
 </html>

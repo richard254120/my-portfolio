@@ -5,6 +5,38 @@
 
 document.addEventListener('DOMContentLoaded', () => {
     // -------------------------------------------------------------
+    // 0. THEME SWITCHER (LIGHT / DARK MODE)
+    // -------------------------------------------------------------
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+    const themeLabel = document.getElementById('theme-label');
+
+    function applyTheme(theme) {
+        const isLight = theme === 'light';
+        document.body.classList.toggle('light-theme', isLight);
+        if (themeToggleBtn) {
+            themeToggleBtn.setAttribute('aria-pressed', isLight ? 'true' : 'false');
+        }
+        if (themeIcon) {
+            themeIcon.className = isLight ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+        }
+        if (themeLabel) {
+            themeLabel.textContent = isLight ? 'DARK' : 'LIGHT';
+        }
+    }
+
+    const savedTheme = localStorage.getItem('portfolio-theme') || 'dark';
+    applyTheme(savedTheme);
+
+    if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', () => {
+            const nextTheme = document.body.classList.contains('light-theme') ? 'dark' : 'light';
+            localStorage.setItem('portfolio-theme', nextTheme);
+            applyTheme(nextTheme);
+        });
+    }
+
+    // -------------------------------------------------------------
     // 1. TABBED NAVIGATION & HASH ROUTING
     // -------------------------------------------------------------
     const tabButtons = document.querySelectorAll('.tab-btn');
@@ -139,6 +171,89 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // Event Category Filter & Lightbox
+    const eventFilterBtns = document.querySelectorAll('[data-event-filter]');
+    const eventCards = Array.from(document.querySelectorAll('[data-event-category]'));
+
+    eventFilterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const filter = btn.getAttribute('data-event-filter');
+            eventFilterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            eventCards.forEach(card => {
+                const category = card.getAttribute('data-event-category');
+                if (filter === 'all' || category === filter) {
+                    card.classList.remove('hidden-card');
+                } else {
+                    card.classList.add('hidden-card');
+                }
+            });
+        });
+    });
+
+    const lightbox = document.getElementById('event-lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxBadge = document.getElementById('lightbox-badge');
+    const lightboxTitle = document.getElementById('lightbox-title');
+    const lightboxDesc = document.getElementById('lightbox-desc');
+    const lightboxClose = document.getElementById('lightbox-close');
+    const lightboxPrev = document.getElementById('lightbox-prev');
+    const lightboxNext = document.getElementById('lightbox-next');
+    let currentLightboxIndex = 0;
+
+    function getVisibleEventCards() {
+        return eventCards.filter(card => !card.classList.contains('hidden-card'));
+    }
+
+    function showLightboxCard(index) {
+        const visibleCards = getVisibleEventCards();
+        if (!visibleCards.length) return;
+        currentLightboxIndex = (index + visibleCards.length) % visibleCards.length;
+        const card = visibleCards[currentLightboxIndex];
+        const img = card.querySelector('img');
+        const badge = card.querySelector('.event-badge');
+        const title = card.querySelector('h3');
+        const desc = card.querySelector('p');
+
+        lightboxImg.src = img ? img.src : '';
+        lightboxImg.alt = img ? img.alt : '';
+        lightboxBadge.textContent = badge ? badge.textContent : '';
+        lightboxBadge.className = badge ? badge.className : 'event-badge';
+        lightboxTitle.textContent = title ? title.textContent : '';
+        lightboxDesc.textContent = desc ? desc.textContent : '';
+        lightbox.classList.add('open');
+    }
+
+    eventCards.forEach(card => {
+        card.addEventListener('click', () => {
+            const visibleCards = getVisibleEventCards();
+            const idx = visibleCards.indexOf(card);
+            showLightboxCard(idx >= 0 ? idx : 0);
+        });
+    });
+
+    if (lightboxClose) {
+        lightboxClose.addEventListener('click', () => lightbox.classList.remove('open'));
+    }
+    if (lightboxPrev) {
+        lightboxPrev.addEventListener('click', () => showLightboxCard(currentLightboxIndex - 1));
+    }
+    if (lightboxNext) {
+        lightboxNext.addEventListener('click', () => showLightboxCard(currentLightboxIndex + 1));
+    }
+    if (lightbox) {
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) lightbox.classList.remove('open');
+        });
+    }
+    document.addEventListener('keydown', (e) => {
+        if (!lightbox || !lightbox.classList.contains('open')) return;
+        if (e.key === 'Escape') lightbox.classList.remove('open');
+        if (e.key === 'ArrowLeft') showLightboxCard(currentLightboxIndex - 1);
+        if (e.key === 'ArrowRight') showLightboxCard(currentLightboxIndex + 1);
+    });
+
     // -------------------------------------------------------------
     // 3. DYNAMIC INFORMATION LOGS
     // -------------------------------------------------------------
@@ -242,7 +357,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 if (dist < 100) {
                     const alpha = (100 - dist) / 100 * 0.15;
-                    ctx.strokeStyle = `rgba(0, 229, 255, ${alpha})`;
+                    const isLight = document.body.classList.contains('light-theme');
+                    ctx.strokeStyle = isLight
+                        ? `rgba(2, 132, 199, ${alpha})`
+                        : `rgba(0, 229, 255, ${alpha})`;
                     ctx.lineWidth = 0.5;
                     ctx.beginPath();
                     ctx.moveTo(particles[i].x, particles[i].y);
