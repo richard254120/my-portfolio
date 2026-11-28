@@ -528,10 +528,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
             case 'projects':
                 printTermLine('[+] FEATURED PROJECTS:', 'text-accent');
-                printTermLine('    1. Secure Login System (PHP, MySQL) - Password hashing & secure session management');
-                printTermLine('    2. Network Scanner Tool (Python) - Local network scanning & active host detection');
-                printTermLine('    3. Personal Portfolio Website (HTML, CSS, JS) - Live: portfolio-self-six-lif9k7xurv.vercel.app');
-                printTermLine('    4. BlockAudit Scan | Decentralized Vault | EtherTrace Forensics | Secured Admin Hub');
+                printTermLine('    1. TeleMedicSecure System - Security-first telemedicine platform (telemedicsecure.vercel.app)');
+                printTermLine('    2. Secure Login System (PHP, MySQL) - Password hashing & secure session management');
+                printTermLine('    3. Network Scanner Tool (Python) - Local network scanning & active host detection');
+                printTermLine('    4. Personal Portfolio Website (HTML, CSS, JS) - Live: portfolio-self-six-lif9k7xurv.vercel.app');
+                printTermLine('    5. BlockAudit Scan | Decentralized Vault | EtherTrace Forensics | Secured Admin Hub');
                 break;
 
             case 'forensics':
