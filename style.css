@@ -1542,6 +1542,177 @@ a.info-value:hover {
     transform: translateY(-2px);
 }
 
+/* ── CV Download Button (hero actions) ── */
+.btn-download {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    background: rgba(0, 245, 118, 0.08);
+    color: var(--accent-green);
+    border: 1px solid var(--accent-green);
+}
+.btn-download:hover {
+    background: var(--accent-green);
+    color: #050608;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 245, 118, 0.3);
+}
+
+/* ── CV Nav Button (HUD header) ── */
+.btn-cv-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 5px;
+    background: rgba(0, 245, 118, 0.1);
+    color: var(--accent-green);
+    border: 1px solid rgba(0, 245, 118, 0.4);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: .8px;
+    text-decoration: none;
+    transition: all .25s ease;
+    white-space: nowrap;
+    align-self: center;
+    margin-left: 12px;
+}
+.btn-cv-nav:hover {
+    background: var(--accent-green);
+    color: #050608;
+    border-color: var(--accent-green);
+    box-shadow: 0 4px 14px rgba(0, 245, 118, 0.35);
+}
+
+/* ── Available for Hire Banner ── */
+.hire-banner {
+    padding: 14px 20px;
+    background: linear-gradient(90deg,
+        rgba(0, 245, 118, 0.06) 0%,
+        rgba(0, 245, 118, 0.12) 50%,
+        rgba(0, 245, 118, 0.06) 100%);
+    border-top: 1px solid rgba(0, 245, 118, 0.3);
+    border-bottom: 1px solid rgba(0, 245, 118, 0.3);
+    animation: hireBannerGlow 3s ease-in-out infinite;
+    margin-bottom: 0;
+}
+
+@keyframes hireBannerGlow {
+    0%, 100% { box-shadow: inset 0 0 20px rgba(0, 245, 118, 0.04); }
+    50%       { box-shadow: inset 0 0 40px rgba(0, 245, 118, 0.12); }
+}
+
+.hire-banner-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.hire-pulse-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent-green);
+    flex-shrink: 0;
+    animation: hirePulse 1.5s ease-in-out infinite;
+    box-shadow: 0 0 0 0 rgba(0, 245, 118, 0.6);
+}
+
+@keyframes hirePulse {
+    0%   { box-shadow: 0 0 0 0 rgba(0, 245, 118, 0.7); }
+    70%  { box-shadow: 0 0 0 10px rgba(0, 245, 118, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 245, 118, 0); }
+}
+
+.hire-text {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.hire-text strong {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    color: var(--accent-green);
+}
+
+.hire-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: .3px;
+}
+
+.hire-cta {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 18px;
+    border-radius: 5px;
+    background: var(--accent-green);
+    color: #050608;
+    border: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .8px;
+    cursor: pointer;
+    transition: all .25s ease;
+}
+.hire-cta:hover {
+    background: #00ff7a;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(0, 245, 118, 0.4);
+}
+
+/* Light theme overrides */
+body.light-theme .hire-banner {
+    background: linear-gradient(90deg,
+        rgba(0, 160, 80, 0.05) 0%,
+        rgba(0, 160, 80, 0.10) 50%,
+        rgba(0, 160, 80, 0.05) 100%);
+    border-color: rgba(0, 160, 80, 0.3);
+}
+body.light-theme .hire-text strong { color: #00803f; }
+body.light-theme .hire-cta { background: #00803f; color: #fff; }
+body.light-theme .hire-cta:hover { background: #006633; }
+body.light-theme .hire-pulse-dot { background: #00803f; }
+body.light-theme .btn-download {
+    background: rgba(0, 128, 63, 0.08);
+    color: #00803f;
+    border-color: #00803f;
+}
+body.light-theme .btn-download:hover {
+    background: #00803f;
+    color: #fff;
+}
+body.light-theme .btn-cv-nav {
+    background: rgba(0, 128, 63, 0.08);
+    color: #00803f;
+    border-color: rgba(0, 128, 63, 0.4);
+}
+body.light-theme .btn-cv-nav:hover {
+    background: #00803f;
+    color: #fff;
+}
+
 .overview-side-stack {
     display: flex;
     flex-direction: column;
