@@ -477,6 +477,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 printTermLine('AVAILABLE COMMANDS:', 'text-accent');
                 printTermLine('  whoami      - Display identity, contact & role');
                 printTermLine('  summary     - Show professional summary & education');
+                printTermLine('  education   - View full academic record (KCPE, KCSE, University)');
+                printTermLine('  leadership  - View leadership history & community roles');
                 printTermLine('  axxspace    - Leadership & COO role at Axxspace');
                 printTermLine('  certs       - View Cisco certifications');
                 printTermLine('  skills      - Load technical skills & tools matrix');
@@ -504,6 +506,22 @@ document.addEventListener('DOMContentLoaded', () => {
                 printTermLine('    B.Sc. Computer Security & Forensics @ Meru University of Science and Technology');
                 printTermLine('    Co-Founder & COO @ Axxspace, building secure, responsive web applications.');
                 printTermLine('    Focus: Ethical hacking, network defence, and blockchain security.');
+                break;
+
+            case 'edu':
+            case 'education':
+            case 'academics':
+                printTermLine('[+] ACADEMIC RECORD:', 'text-accent');
+                printTermLine('    [UNI]  B.Sc. Computer Security & Forensics — MUST (2023 – Present)');
+                printTermLine('    [KCSE] Tonga Boys High School, Homabay County — B+ (68 Points), 2023');
+                printTermLine('    [KCPE] Rabwao Primary School — 320 Marks, 2019');
+                break;
+
+            case 'leadership':
+                printTermLine('[+] LEADERSHIP HISTORY:', 'text-success');
+                printTermLine('    - Overall Muhuru Bay Students Speaker (Elected — Inter-school Debates)');
+                printTermLine('    - School Speaker & Class Representative — Rabwao Primary School');
+                printTermLine('    - Active Blockchain Community Member — Meru University of Science and Technology');
                 break;
 
             case 'axxspace':
