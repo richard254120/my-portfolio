@@ -194,6 +194,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const lightbox = document.getElementById('event-lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxVideo = document.getElementById('lightbox-video');
     const lightboxBadge = document.getElementById('lightbox-badge');
     const lightboxTitle = document.getElementById('lightbox-title');
     const lightboxDesc = document.getElementById('lightbox-desc');
@@ -206,18 +207,46 @@ document.addEventListener('DOMContentLoaded', () => {
         return eventCards.filter(card => !card.classList.contains('hidden-card'));
     }
 
+    function closeLightbox() {
+        if (!lightbox) return;
+        lightbox.classList.remove('open');
+        if (lightboxVideo) {
+            lightboxVideo.pause();
+            lightboxVideo.removeAttribute('src');
+            lightboxVideo.load();
+            lightboxVideo.style.display = 'none';
+        }
+    }
+
     function showLightboxCard(index) {
         const visibleCards = getVisibleEventCards();
         if (!visibleCards.length) return;
         currentLightboxIndex = (index + visibleCards.length) % visibleCards.length;
         const card = visibleCards[currentLightboxIndex];
         const img = card.querySelector('img');
+        const video = card.querySelector('video');
         const badge = card.querySelector('.event-badge');
         const title = card.querySelector('h3');
         const desc = card.querySelector('p');
 
-        lightboxImg.src = img ? img.src : '';
-        lightboxImg.alt = img ? img.alt : '';
+        if (video && lightboxVideo) {
+            lightboxImg.style.display = 'none';
+            lightboxImg.src = '';
+            lightboxVideo.style.display = 'block';
+            lightboxVideo.src = video.currentSrc || video.getAttribute('src') || '';
+            lightboxVideo.play().catch(() => {});
+        } else {
+            if (lightboxVideo) {
+                lightboxVideo.pause();
+                lightboxVideo.removeAttribute('src');
+                lightboxVideo.load();
+                lightboxVideo.style.display = 'none';
+            }
+            lightboxImg.style.display = 'block';
+            lightboxImg.src = img ? img.src : '';
+            lightboxImg.alt = img ? img.alt : '';
+        }
+
         lightboxBadge.textContent = badge ? badge.textContent : '';
         lightboxBadge.className = badge ? badge.className : 'event-badge';
         lightboxTitle.textContent = title ? title.textContent : '';
@@ -234,7 +263,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     if (lightboxClose) {
-        lightboxClose.addEventListener('click', () => lightbox.classList.remove('open'));
+        lightboxClose.addEventListener('click', closeLightbox);
     }
     if (lightboxPrev) {
         lightboxPrev.addEventListener('click', () => showLightboxCard(currentLightboxIndex - 1));
@@ -244,12 +273,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (lightbox) {
         lightbox.addEventListener('click', (e) => {
-            if (e.target === lightbox) lightbox.classList.remove('open');
+            if (e.target === lightbox) closeLightbox();
         });
     }
     document.addEventListener('keydown', (e) => {
         if (!lightbox || !lightbox.classList.contains('open')) return;
-        if (e.key === 'Escape') lightbox.classList.remove('open');
+        if (e.key === 'Escape') closeLightbox();
         if (e.key === 'ArrowLeft') showLightboxCard(currentLightboxIndex - 1);
         if (e.key === 'ArrowRight') showLightboxCard(currentLightboxIndex + 1);
     });

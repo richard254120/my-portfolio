@@ -871,7 +871,7 @@
 
             <!-- Event Category Filter Tabs -->
             <div class="inner-tab-bar" role="tablist" aria-label="Event Categories">
-                <button type="button" class="inner-tab-btn active" data-event-filter="all">ALL EVENTS (14)</button>
+                <button type="button" class="inner-tab-btn active" data-event-filter="all">ALL EVENTS (15)</button>
                 <button type="button" class="inner-tab-btn" data-event-filter="devfest">DEVFEST &amp; ZCASH</button>
                 <button type="button" class="inner-tab-btn" data-event-filter="okx">OKX &amp; TETHER</button>
                 <button type="button" class="inner-tab-btn" data-event-filter="hacknight">HACKNIGHT &amp; DEV3PACK</button>
@@ -969,6 +969,18 @@
                 </article>
 
                 <!-- HackNight & Dev3Pack -->
+                <article class="event-card hud-panel" data-event-category="hacknight">
+                    <div class="event-img-wrap event-video-wrap">
+                        <video src="assets/video.mp4" muted loop playsinline preload="metadata"></video>
+                        <span class="event-badge purple-event-badge">HACKNIGHT VIDEO</span>
+                        <span class="video-play-indicator" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
+                    </div>
+                    <div class="event-caption">
+                        <h3>HackNight @ Meru University Innovation Center</h3>
+                        <p>A night of coding at the Meru University Innovation Center — building, collaborating, and shipping solutions during HackNight.</p>
+                    </div>
+                </article>
+
                 <article class="event-card hud-panel" data-event-category="hacknight">
                     <div class="event-img-wrap">
                         <img src="assets/WhatsApp Image 2026-11-27 at 09.51.48(1).jpeg" alt="Coding on laptop during HackNight and Dev3Pack session" loading="lazy">
@@ -1227,6 +1239,7 @@
         <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous photo"><i class="fa-solid fa-chevron-left"></i></button>
         <div class="lightbox-content">
             <img id="lightbox-img" src="" alt="">
+            <video id="lightbox-video" controls playsinline style="display: none;"></video>
             <div class="lightbox-meta">
                 <span id="lightbox-badge" class="event-badge"></span>
                 <h3 id="lightbox-title"></h3>
