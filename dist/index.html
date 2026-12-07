@@ -404,14 +404,31 @@
     .hero {
       position: relative;
       overflow: hidden;
-      padding-top: clamp(48px, 9vw, 104px);
-      padding-bottom: clamp(56px, 8vw, 96px);
+      padding-top: clamp(40px, 6vw, 80px);
+      padding-bottom: clamp(32px, 4vw, 48px);
       background:
-        radial-gradient(60rem 30rem at 15% -10%, var(--accent-soft), transparent 70%),
-        radial-gradient(40rem 24rem at 95% 0%, rgba(15, 118, 110, .07), transparent 70%);
+        radial-gradient(60rem 30rem at 12% -12%, var(--accent-soft), transparent 70%),
+        radial-gradient(44rem 26rem at 96% -6%, rgba(15, 118, 110, .07), transparent 72%);
     }
 
-    .hero-inner { max-width: 38rem; }
+    /* Faint blueprint grid that fades out — pure decoration. */
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, var(--border) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+      background-size: 72px 72px;
+      -webkit-mask-image: radial-gradient(70% 62% at 22% 10%, #000, transparent 78%);
+      mask-image: radial-gradient(70% 62% at 22% 10%, #000, transparent 78%);
+      opacity: .5;
+    }
+
+    .hero > .container { position: relative; z-index: 1; }
+
+    .hero-inner { max-width: 36rem; }
 
     .eyebrow {
       display: inline-flex;
@@ -437,12 +454,26 @@
     }
 
     .hero h1 {
-      font-size: clamp(2.6rem, 7vw, 4.6rem);
+      font-size: clamp(2.5rem, 6.4vw, 4.4rem);
       font-weight: 600;
+      letter-spacing: -.022em;
     }
     .hero h1 em {
+      position: relative;
       font-style: normal;
       color: var(--accent);
+    }
+    /* Quiet underline under the name. */
+    .hero h1 em::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: -.08em;
+      left: 0;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      opacity: .5;
     }
 
     .role {
@@ -474,8 +505,127 @@
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: .75rem;
-      margin-top: 2rem;
+      margin-top: clamp(1.6rem, 3vw, 2rem);
+    }
+
+    .hero-link {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      padding: .5rem .25rem;
+      font-size: .9rem;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: color .2s ease, border-color .2s ease;
+    }
+
+    .hero-link:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Proof strip under the call to action buttons. */
+    .hero-proof {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(.75rem, 2vw, 1.25rem);
+      margin: clamp(26px, 4vw, 38px) 0 0;
+      padding-top: clamp(18px, 3vw, 26px);
+      border-top: 1px solid var(--border);
+    }
+
+    .hero-proof dt {
+      font-size: .68rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .hero-proof dd {
+      margin: .3rem 0 0;
+      font-family: var(--font-head);
+      font-size: clamp(1rem, 2.1vw, 1.2rem);
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -.01em;
+    }
+
+    /* ---------- Tools strip (slow marquee) ---------- */
+    .hero-stack {
+      position: relative;
+      z-index: 1;
+      margin-top: clamp(32px, 5vw, 52px);
+      padding-block: 1rem;
+      border-top: 1px solid var(--border);
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    }
+
+    .hero-stack-track {
+      display: flex;
+      width: max-content;
+      animation: hero-marquee 38s linear infinite;
+    }
+
+    @media (hover: hover) {
+      .hero-stack:hover .hero-stack-track { animation-play-state: paused; }
+    }
+
+    .hero-stack-track ul {
+      display: flex;
+      align-items: center;
+      gap: clamp(18px, 3vw, 34px);
+      padding-right: clamp(18px, 3vw, 34px);
+    }
+
+    .hero-stack-track li {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      font-size: .76rem;
+      font-weight: 500;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .hero-stack-track li::before {
+      content: "";
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: .6;
+    }
+
+    @keyframes hero-marquee {
+      from { transform: translate3d(0, 0, 0); }
+      to   { transform: translate3d(-50%, 0, 0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-stack-track { animation: none; }
+    }
+
+    /* ---------- Reading progress ---------- */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 200;
+      width: 100%;
+      height: 2px;
+      transform: scaleX(var(--progress, 0));
+      transform-origin: 0 50%;
+      background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 40%, transparent));
+      pointer-events: none;
     }
 
     @keyframes dot-pulse {
@@ -1578,6 +1728,7 @@
 </head>
 
 <body id="top">
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- ===================== NAVIGATION ===================== -->
@@ -1651,10 +1802,28 @@
           </p>
 
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#work">View my work</a>
+            <a class="btn btn-primary" href="#work">
+              View my work
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
             <a class="btn btn-secondary" href="#contact">Contact me</a>
-            <a class="btn btn-secondary" href="cv.html" target="_blank" rel="noopener">View CV <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>
+            <a class="hero-link" href="cv.html" target="_blank" rel="noopener">CV <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>
           </div>
+
+          <dl class="hero-proof">
+            <div>
+              <dt>Building for the web</dt>
+              <dd>3+ years</dd>
+            </div>
+            <div>
+              <dt>Currently</dt>
+              <dd>COO, Axxspace</dd>
+            </div>
+            <div>
+              <dt>Certified</dt>
+              <dd>2× Cisco</dd>
+            </div>
+          </dl>
         </div>
 
         <!-- ===== Interactive 3D character =====
@@ -1677,6 +1846,48 @@
             <p class="hero-bubble" id="hero-bubble" hidden aria-hidden="true"></p>
             <p class="hero-hint" id="hero-hint" aria-hidden="true">Drag to spin · Click to say hi</p>
           </div>
+        </div>
+      </div>
+
+      <!-- ---------- Tools strip ---------- -->
+      <div class="hero-stack" aria-label="Tools and technologies I work with">
+        <div class="hero-stack-track">
+          <ul>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>React</li>
+            <li>Node.js</li>
+            <li>PHP</li>
+            <li>MySQL</li>
+            <li>MongoDB</li>
+            <li>Python</li>
+            <li>Solidity</li>
+            <li>Git</li>
+            <li>Wireshark</li>
+            <li>Burp Suite</li>
+            <li>Kali Linux</li>
+            <li>Accessibility</li>
+            <li>Web security</li>
+          </ul>
+          <ul aria-hidden="true">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>React</li>
+            <li>Node.js</li>
+            <li>PHP</li>
+            <li>MySQL</li>
+            <li>MongoDB</li>
+            <li>Python</li>
+            <li>Solidity</li>
+            <li>Git</li>
+            <li>Wireshark</li>
+            <li>Burp Suite</li>
+            <li>Kali Linux</li>
+            <li>Accessibility</li>
+            <li>Web security</li>
+          </ul>
         </div>
       </div>
 
@@ -2446,6 +2657,30 @@
         document.addEventListener('keydown', function (event) {
           if (event.key === 'Escape') { closeMenu(); }
         });
+      }
+
+      /* ---- Reading progress line ---- */
+      var progressBar = document.getElementById('scroll-progress');
+      if (progressBar) {
+        var progressQueued = false;
+
+        var paintProgress = function () {
+          progressQueued = false;
+          var doc = document.documentElement;
+          var max = doc.scrollHeight - window.innerHeight;
+          var y = window.pageYOffset || doc.scrollTop || 0;
+          var ratio = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+          progressBar.style.setProperty('--progress', ratio.toFixed(4));
+        };
+
+        window.addEventListener('scroll', function () {
+          if (progressQueued) { return; }
+          progressQueued = true;
+          window.requestAnimationFrame(paintProgress);
+        }, { passive: true });
+
+        window.addEventListener('resize', paintProgress);
+        paintProgress();
       }
 
       /* ---- Typewriter on the role line ---- */
