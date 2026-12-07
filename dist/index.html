@@ -995,6 +995,12 @@
       min-height: 1.2em;
     }
 
+    .form-status[data-tone="success"] { color: var(--accent); }
+    .form-status[data-tone="error"] { color: #d9534f; }
+    .form-status a { color: var(--accent); text-decoration: underline; }
+
+    .contact-form .btn[disabled] { opacity: .65; cursor: progress; }
+
     /* ---------- Footer ---------- */
     .site-footer {
       border-top: 1px solid var(--border);
@@ -2480,31 +2486,100 @@
         revealables.forEach(function (el) { el.classList.add('is-visible'); });
       }
 
-      /* ---- Contact form (front-end only) ---- */
+      /* ---- Contact form → WhatsApp ----
+         Posts to /api/contact, which pushes the message to Richard's WhatsApp.
+         If that endpoint is not configured (or the network is down) the visitor
+         is handed a pre-filled WhatsApp chat instead of a dead end. */
       var form = document.querySelector('.contact-form');
       if (form) {
+        var status = form.querySelector('.form-status');
+        var submitBtn = form.querySelector('button[type="submit"]');
+        var WHATSAPP_NUMBER = '254796740883';
+
+        var setStatus = function (text, tone) {
+          status.textContent = text;
+          if (tone) { status.setAttribute('data-tone', tone); }
+          else { status.removeAttribute('data-tone'); }
+        };
+
+        var whatsappLink = function (name, email, text) {
+          var body = 'Hi Richard, I’m ' + name + ' (' + email + ').\n\n' + text;
+          return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(body);
+        };
+
+        var openWhatsApp = function (url) {
+          var win = window.open(url, '_blank', 'noopener');
+          if (win) { return; }
+          var link = document.createElement('a');
+          link.href = url;
+          link.target = '_blank';
+          link.rel = 'noopener';
+          link.textContent = 'Open WhatsApp to send it';
+          status.textContent = 'Your browser blocked the new tab. ';
+          status.removeAttribute('data-tone');
+          status.appendChild(link);
+          status.appendChild(document.createTextNode(' — or email ogudarichard254@gmail.com.'));
+        };
+
+        var finish = function () {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Send message';
+        };
+
         form.addEventListener('submit', function (event) {
           event.preventDefault();
 
-          var status = form.querySelector('.form-status');
-          var email = form.querySelector('#email');
-          var name = form.querySelector('#name');
-          var message = form.querySelector('#message');
+          var name = form.querySelector('#name').value.trim();
+          var email = form.querySelector('#email').value.trim();
+          var message = form.querySelector('#message').value.trim();
 
-          if (!name.value.trim() || !message.value.trim() || !email.value.trim()) {
-            status.textContent = 'Please add your name, email and a short message.';
+          if (!name || !message || !email) {
+            setStatus('Please add your name, email and a short message.', 'error');
             return;
           }
-          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
-            status.textContent = 'That email address doesn’t look right — mind checking it?';
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            setStatus('That email address doesn’t look right — mind checking it?', 'error');
             return;
           }
 
-          // This page has no back end. Point the visitor at email instead of
-          // pretending the message was delivered.
-          status.textContent =
-            'This form is a front-end demo, so nothing was sent. Please email ' +
-            'ogudarichard254@gmail.com and I’ll reply there.';
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Sending…';
+          setStatus('Sending your message…');
+
+          fetch('/api/contact', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name: name, email: email, message: message })
+          })
+            .then(function (res) {
+              return res.json().catch(function () { return {}; }).then(function (data) {
+                return { ok: res.ok && data.ok === true, reason: data.error };
+              });
+            })
+            .then(function (result) {
+              if (result.ok) {
+                var sentTo = email;
+                form.reset();
+                setStatus('Message sent — it just landed on my WhatsApp. I’ll reply to ' + sentTo + ' soon.', 'success');
+                return;
+              }
+
+              openWhatsApp(whatsappLink(name, email, message));
+              if (result.reason === 'too_many_requests') {
+                setStatus('That’s a lot of messages in a row — WhatsApp is open with this one ready to send.');
+              } else if (result.reason === 'not_configured') {
+                setStatus('WhatsApp is open with your message — tap send there and it reaches me directly.');
+              } else {
+                setStatus('I couldn’t send that automatically, so WhatsApp is open with your message ready to send.');
+              }
+              form.reset();
+            })
+            .catch(function () {
+              openWhatsApp(whatsappLink(name, email, message));
+              form.reset();
+              setStatus('Couldn’t reach the server, so WhatsApp is open with your message ready to send.');
+            })
+            .then(finish);
         });
       }
 
