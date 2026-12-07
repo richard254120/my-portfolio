@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Richard Oguda | Computer Security Student, Web Developer &amp; Aspiring Ethical Hacker</title>
+    <meta name="description" content="Portfolio of Richard Oguda — Computer Security and Forensics student at Meru University of Science and Technology, Co-Founder &amp; COO of Axxspace, Web Developer, and Aspiring Ethical Hacker.">
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://portfolio-self-six-lif9k7xurv.vercel.app">
+    <meta property="og:title" content="Richard Oguda | Computer Security Student &amp; Web Developer">
+    <meta property="og:description" content="Co-Founder &amp; COO of Axxspace. B.Sc. Computer Security &amp; Forensics student at MUST. Full-stack developer, ethical hacker, and blockchain security enthusiast based in Kenya.">
+    <meta property="og:image" content="https://portfolio-self-six-lif9k7xurv.vercel.app/richard-og.jpg">
+    <meta property="og:image:width" content="800">
+    <meta property="og:image:alt" content="Richard Oguda — Computer Security Student and Web Developer">
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Richard Oguda | Computer Security Student &amp; Web Developer">
+    <meta name="twitter:description" content="Co-Founder &amp; COO of Axxspace. B.Sc. Computer Security &amp; Forensics student at MUST. Full-stack developer and aspiring ethical hacker.">
+    <meta name="twitter:image" content="https://portfolio-self-six-lif9k7xurv.vercel.app/richard-og.jpg">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="cyber-theme">
+
+    <!-- Interactive Canvas Background -->
+    <canvas id="cyber-canvas"></canvas>
+
+    <!-- Scanning Overlay Lines -->
+    <div class="scanlines"></div>
+    <div class="grid-overlay"></div>
+
+    <!-- HUD Header with Tabbed Navigation -->
+    <header class="hud-header">
+        <a href="#overview" class="hud-logo tab-trigger" data-tab="overview">
+            <span class="logo-accent">&lt;</span>OGUDA.R<span class="logo-accent">_&gt;</span>
+        </a>
+        <nav class="hud-nav" aria-label="Primary Portfolio Tabs">
+            <ul role="tablist">
+                <li role="presentation">
+                    <button type="button" role="tab" aria-selected="true" aria-controls="tab-overview" id="nav-overview" class="nav-link tab-btn active" data-tab="overview">
+                        <span class="nav-num">01.</span>OVERVIEW
+                    </button>
+                </li>
+                <li role="presentation">
+                    <button type="button" role="tab" aria-selected="false" aria-controls="tab-experience" id="nav-experience" class="nav-link tab-btn" data-tab="experience">
+                        <span class="nav-num">02.</span>EXPERIENCE
+                    </button>
+                </li>
+                <li role="presentation">
+                    <button type="button" role="tab" aria-selected="false" aria-controls="tab-skills" id="nav-skills" class="nav-link tab-btn" data-tab="skills">
+                        <span class="nav-num">03.</span>SKILLS
+                    </button>
+                </li>
+                <li role="presentation">
+                    <button type="button" role="tab" aria-selected="false" aria-controls="tab-projects" id="nav-projects" class="nav-link tab-btn" data-tab="projects">
+                        <span class="nav-num">04.</span>PROJECTS
+                    </button>
+                </li>
+                <li role="presentation">
+                    <button type="button" role="tab" aria-selected="false" aria-controls="tab-events" id="nav-events" class="nav-link tab-btn" data-tab="events">
+                        <span class="nav-num">05.</span>EVENTS
+                    </button>
+                </li>
+                <li role="presentation">
+                    <button type="button" role="tab" aria-selected="false" aria-controls="tab-terminal" id="nav-terminal" class="nav-link tab-btn" data-tab="terminal">
+                        <span class="nav-num">06.</span>TERMINAL
+                    </button>
+                </li>
+                <li role="presentation">
+                    <button type="button" role="tab" aria-selected="false" aria-controls="tab-contact" id="nav-contact" class="nav-link tab-btn" data-tab="contact">
+                        <span class="nav-num">07.</span>CONTACT
+                    </button>
+                </li>
+            </ul>
+            <!-- CV Download — HUD Nav -->
+            <a href="/cv.html" target="_blank" rel="noopener" class="btn-cv-nav" title="Download / View CV as PDF">
+                <i class="fa-solid fa-file-arrow-down"></i>
+                <span>CV</span>
+            </a>
+        </nav>
+        <div class="hud-controls">
+            <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="Switch between light and dark mode" aria-pressed="false">
+                <i class="fa-solid fa-sun" id="theme-icon"></i>
+                <span id="theme-label">LIGHT</span>
+            </button>
+            <div class="hud-status">
+                <span class="status-indicator online"></span>
+                <span class="status-text">SECURE_NODE_ONLINE</span>
+            </div>
+        </div>
+        <button class="mobile-nav-toggle" aria-label="Toggle navigation">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+    </header>
+
+    <!-- Main Tabbed Workspace -->
+    <main class="main-content tabbed-workspace">
+
+        <!-- ========================================================
+             TAB 01: OVERVIEW (Hero + Summary + Competencies + Avatar)
+             ======================================================== -->
+        <section id="tab-overview" role="tabpanel" aria-labelledby="nav-overview" class="section tab-panel active">
+
+            <!-- ✅ Available for Hire Banner -->
+            <div class="hire-banner" aria-label="Availability status">
+                <div class="hire-banner-inner">
+                    <span class="hire-pulse-dot"></span>
+                    <div class="hire-text">
+                        <strong>AVAILABLE FOR HIRE</strong>
+                        <span class="hire-sub">Open to internships, freelance projects &amp; security collaborations</span>
+                    </div>
+                    <button type="button" class="hire-cta tab-trigger" data-tab="contact">
+                        <i class="fa-solid fa-paper-plane"></i> Get in Touch
+                    </button>
+                </div>
+            </div>
+
+            <div class="hero-section">
+                <div class="hero-container">
+                    <div class="hud-breadcrumb">
+                        <span class="b-root">SYS</span> / <span class="b-dir">PROFILE</span> / <span class="b-file">RICHARD_OGUDA.DAT</span>
+                    </div>
+                    <h1 class="glitch-title" data-text="RICHARD OGUDA">RICHARD OGUDA</h1>
+                    <p class="hero-role-tagline">
+                        Computer Security Student <span class="sep">|</span> Web Developer <span class="sep">|</span> Aspiring Ethical Hacker
+                    </p>
+                    <div class="subtitle-wrapper">
+                        <span class="terminal-prompt">&gt;</span>
+                        <span id="typewriter-text" class="typewriter"></span>
+                        <span class="cursor-blink">|</span>
+                    </div>
+
+                    <!-- Quick Contact & Links Strip -->
+                    <div class="quick-contact-bar">
+                        <span><i class="fa-solid fa-location-dot"></i> Migori, Kenya</span>
+                        <a href="mailto:ogudarichard254@gmail.com"><i class="fa-solid fa-envelope"></i> ogudarichard254@gmail.com</a>
+                        <a href="tel:+254796740883"><i class="fa-solid fa-phone"></i> +254 796 740 883</a>
+                        <a href="https://www.linkedin.com/in/richard-oguda-8b3024390" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+                        <a href="https://github.com/richard254120" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
+                    </div>
+
+                    <div class="hero-actions">
+                        <button type="button" class="btn btn-primary tab-trigger" data-tab="projects">
+                            <i class="fa-solid fa-folder-open"></i> VIEW PROJECTS
+                        </button>
+                        <button type="button" class="btn btn-secondary tab-trigger" data-tab="experience">
+                            <i class="fa-solid fa-briefcase"></i> EXPERIENCE &amp; CERTS
+                        </button>
+                        <button type="button" class="btn btn-ghost tab-trigger" data-tab="contact">
+                            <i class="fa-solid fa-paper-plane"></i> CONTACT ME
+                        </button>
+                        <a href="/cv.html" target="_blank" rel="noopener" class="btn btn-download">
+                            <i class="fa-solid fa-file-arrow-down"></i> DOWNLOAD CV
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Avatar + Diagnostics -->
+                <div class="overview-side-stack">
+                    <div class="cyber-avatar-container compact-avatar">
+                        <div class="avatar-frame">
+                            <div class="scanner-line"></div>
+                            <div class="avatar-corner c-top-left"></div>
+                            <div class="avatar-corner c-top-right"></div>
+                            <div class="avatar-corner c-bottom-left"></div>
+                            <div class="avatar-corner c-bottom-right"></div>
+                            <img src="assets/richard.jpg" alt="Richard Oguda" class="profile-avatar">
+                        </div>
+                        <div class="avatar-meta">
+                            <span class="avatar-id">IDENT: RICHARD_OGUDA</span>
+                            <span class="avatar-class">CO-FOUNDER &amp; COO // AXXSPACE</span>
+                        </div>
+                    </div>
+
+                    <div class="hud-panel hero-stats-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">// CORE_DIAGNOSTICS</span>
+                            <span class="panel-control"></span>
+                        </div>
+                        <div class="panel-body">
+                            <div class="stat-line"><span class="label">BASE:</span> <span class="value">Migori, Kenya</span></div>
+                            <div class="stat-line"><span class="label">CAMPUS:</span> <span class="value">MUST (Meru, Kenya)</span></div>
+                            <div class="stat-line"><span class="label">ROLE:</span> <span class="value text-accent">COO @ Axxspace</span></div>
+                            <div class="stat-line"><span class="label">STATUS:</span> <span class="value text-success">OPEN TO COLLAB</span></div>
+                            <div class="stat-line"><span class="label">IP_NODE:</span> <span class="value" id="user-ip">127.0.0.1</span></div>
+                            <div class="stat-line"><span class="label">UPTIME:</span> <span class="value" id="uptime-counter">00:00:00</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Professional Summary + Core Competencies + Areas of Interest -->
+            <div class="overview-lower-grid">
+                <div class="hud-panel cyan-glow summary-panel">
+                    <div class="panel-header">
+                        <span class="panel-title"><i class="fa-solid fa-user-shield"></i> // PROFESSIONAL_SUMMARY</span>
+                    </div>
+                    <div class="panel-body">
+                        <p class="about-text">
+                            Detail-oriented <strong>Computer Security and Forensics</strong> student at <strong>Meru University of Science and Technology</strong> and co-founder and COO of <strong>Axxspace</strong>, with hands-on experience building secure, responsive web applications.
+                        </p>
+                        <p class="about-text">
+                            Skilled in full-stack development, network analysis and penetration testing fundamentals, with a growing focus on ethical hacking, network defence and blockchain security. Committed to applying practical, security-first solutions to real-world digital challenges.
+                        </p>
+                        <div class="academic-badge">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <div>
+                                <span class="badge-title">Bachelor of Science in Computer Security and Forensics</span>
+                                <span class="badge-subtitle">Meru University of Science and Technology</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="overview-pillars">
+                    <div class="hud-panel green-glow">
+                        <div class="panel-header">
+                            <span class="panel-title"><i class="fa-solid fa-compass-drafting"></i> // CORE_COMPETENCIES</span>
+                        </div>
+                        <div class="panel-body">
+                            <div class="pill-cloud">
+                                <span class="cyber-pill green-pill"><i class="fa-solid fa-check"></i> Problem-solving</span>
+                                <span class="cyber-pill green-pill"><i class="fa-solid fa-check"></i> Critical thinking</span>
+                                <span class="cyber-pill green-pill"><i class="fa-solid fa-check"></i> Attention to detail</span>
+                                <span class="cyber-pill green-pill"><i class="fa-solid fa-check"></i> Teamwork</span>
+                                <span class="cyber-pill green-pill"><i class="fa-solid fa-check"></i> Continuous learning</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hud-panel purple-glow">
+                        <div class="panel-header">
+                            <span class="panel-title"><i class="fa-solid fa-crosshairs"></i> // AREAS_OF_INTEREST</span>
+                        </div>
+                        <div class="panel-body">
+                            <div class="pill-cloud">
+                                <span class="cyber-pill purple-pill"><i class="fa-solid fa-microscope"></i> Cybersecurity research</span>
+                                <span class="cyber-pill purple-pill"><i class="fa-solid fa-shield-halved"></i> Web application security</span>
+                                <span class="cyber-pill purple-pill"><i class="fa-solid fa-user-secret"></i> Ethical hacking</span>
+                                <span class="cyber-pill purple-pill"><i class="fa-brands fa-ethereum"></i> Blockchain security</span>
+                                <span class="cyber-pill purple-pill"><i class="fa-solid fa-code-branch"></i> Open-source projects</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================
+             TAB 02: EXPERIENCE, EDUCATION & CERTIFICATIONS
+             ======================================================== -->
+        <section id="tab-experience" role="tabpanel" aria-labelledby="nav-experience" class="section tab-panel">
+            <div class="section-header">
+                <h2 class="section-title"><span class="sec-num">02.</span> EXPERIENCE, EDUCATION &amp; CERTIFICATIONS</h2>
+                <div class="header-line"></div>
+            </div>
+
+            <!-- Leadership & Education Cards -->
+            <div class="exp-edu-grid">
+                <div class="hud-panel cyan-glow">
+                    <div class="panel-header">
+                        <span class="panel-title"><i class="fa-solid fa-rocket"></i> // LEADERSHIP_&_EXPERIENCE</span>
+                    </div>
+                    <div class="panel-body">
+                        <div class="credential-card">
+                            <div class="cred-top">
+                                <span class="cred-badge">LEADERSHIP</span>
+                                <span class="cred-org">Axxspace</span>
+                            </div>
+                            <h3 class="cred-title">Co-Founder and Chief Operating Officer (COO)</h3>
+                            <p class="cred-desc">
+                                Co-founded Axxspace and lead its operations while building the company's digital products. Overseeing product execution, operational strategy, and security-first engineering across web platforms.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hud-panel purple-glow">
+                    <div class="panel-header">
+                        <span class="panel-title"><i class="fa-solid fa-graduation-cap"></i> // EDUCATION</span>
+                    </div>
+                    <div class="panel-body">
+                        <div class="credential-card">
+                            <div class="cred-top">
+                                <span class="cred-badge purple-badge">DEGREE</span>
+                                <span class="cred-org">Meru, Kenya</span>
+                            </div>
+                            <h3 class="cred-title">Bachelor of Science in Computer Security and Forensics</h3>
+                            <p class="cred-desc">
+                                Meru University of Science and Technology (MUST). Focusing on digital forensics, network defence, penetration testing fundamentals, cryptography, and secure software engineering.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certifications -->
+            <div class="sub-section-block">
+                <h3 class="sub-section-heading"><i class="fa-solid fa-certificate text-success"></i> VERIFIED CERTIFICATIONS</h3>
+                <div class="certs-grid">
+                    <div class="hud-panel green-glow cert-card">
+                        <div class="panel-body">
+                            <div class="cert-icon-wrap"><i class="fa-solid fa-user-secret"></i></div>
+                            <div class="cert-info">
+                                <span class="cert-issuer">CISCO NETWORKING ACADEMY</span>
+                                <h4 class="cert-name">Ethical Hacker Certificate</h4>
+                                <p class="cert-detail">Penetration testing fundamentals, vulnerability scanning, reconnaissance, and ethical security assessment practices.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hud-panel cyan-glow cert-card">
+                        <div class="panel-body">
+                            <div class="cert-icon-wrap cyan-icon"><i class="fa-solid fa-chart-line"></i></div>
+                            <div class="cert-info">
+                                <span class="cert-issuer">CISCO NETWORKING ACADEMY</span>
+                                <h4 class="cert-name">Data Analyst Certificate</h4>
+                                <p class="cert-detail">Data analysis workflows, structured querying, analytical reasoning, and insight reporting.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Career Ledger Timeline -->
+            <div class="sub-section-block">
+                <h3 class="sub-section-heading"><i class="fa-solid fa-timeline text-accent"></i> CAREER LEDGER</h3>
+                <div class="timeline-ledger">
+                    <div class="timeline-block">
+                        <div class="timeline-meta">
+                            <span class="timeline-time">AXXSPACE</span>
+                            <span class="timeline-hash">ROLE // COO</span>
+                        </div>
+                        <div class="timeline-node"></div>
+                        <div class="timeline-content hud-panel">
+                            <div class="panel-header">
+                                <span class="panel-title">Co-Founder &amp; Chief Operating Officer // Axxspace</span>
+                            </div>
+                            <div class="panel-body">
+                                <p>Co-founded Axxspace, leading daily operations and engineering digital products with security-first web architecture.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-block">
+                        <div class="timeline-meta">
+                            <span class="timeline-time">2023 - PRESENT</span>
+                            <span class="timeline-hash">ACADEMIC // MUST</span>
+                        </div>
+                        <div class="timeline-node"></div>
+                        <div class="timeline-content hud-panel">
+                            <div class="panel-header">
+                                <span class="panel-title">B.Sc. Computer Security &amp; Forensics // Meru University</span>
+                            </div>
+                            <div class="panel-body">
+                                <p>Pursuing undergraduate studies in Computer Security and Forensics at Meru University of Science and Technology, building practical expertise in network analysis, ethical hacking, and digital forensics.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-block">
+                        <div class="timeline-meta">
+                            <span class="timeline-time">2022 - PRESENT</span>
+                            <span class="timeline-hash">ENGINEERING // DEV</span>
+                        </div>
+                        <div class="timeline-node"></div>
+                        <div class="timeline-content hud-panel">
+                            <div class="panel-header">
+                                <span class="panel-title">Full-Stack Web &amp; Security Developer</span>
+                            </div>
+                            <div class="panel-body">
+                                <p>Building responsive web applications with HTML, CSS, JavaScript, PHP, React, Node.js, MySQL, and MongoDB alongside security utilities in Python and blockchain security research.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Academic Background — Full History -->
+            <div class="sub-section-block">
+                <h3 class="sub-section-heading"><i class="fa-solid fa-school text-accent"></i> ACADEMIC BACKGROUND</h3>
+                <div class="academic-history-grid">
+
+                    <!-- University -->
+                    <div class="acad-card hud-panel cyan-glow">
+                        <div class="acad-card-header">
+                            <div class="acad-icon-wrap"><i class="fa-solid fa-graduation-cap"></i></div>
+                            <div>
+                                <span class="acad-level">UNIVERSITY — 2023 TO PRESENT</span>
+                                <h4 class="acad-name">Meru University of Science and Technology (MUST)</h4>
+                                <span class="acad-location"><i class="fa-solid fa-location-dot"></i> Meru, Kenya</span>
+                            </div>
+                        </div>
+                        <div class="acad-body">
+                            <p>Pursuing a <strong>Bachelor of Science in Computer Security and Forensics</strong>. Actively engaged in cybersecurity research, ethical hacking labs, and Web3/blockchain communities on campus.</p>
+                            <div class="acad-achievement">
+                                <i class="fa-solid fa-link text-accent"></i>
+                                <span>Active member — <strong>Campus Blockchain Community</strong></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- High School -->
+                    <div class="acad-card hud-panel green-glow">
+                        <div class="acad-card-header">
+                            <div class="acad-icon-wrap green-icon"><i class="fa-solid fa-building-columns"></i></div>
+                            <div>
+                                <span class="acad-level">HIGH SCHOOL — 2019 TO 2023</span>
+                                <h4 class="acad-name">Tonga Boys High School</h4>
+                                <span class="acad-location"><i class="fa-solid fa-location-dot"></i> Homabay County, Kenya</span>
+                            </div>
+                        </div>
+                        <div class="acad-body">
+                            <p>Completed the <strong>Kenya Certificate of Secondary Education (KCSE)</strong> in 2023, attaining a grade of <strong>B+ (68 points)</strong> — a strong academic performance demonstrating excellence in sciences and analytical subjects.</p>
+                            <div class="acad-achievement">
+                                <i class="fa-solid fa-award text-success"></i>
+                                <span>KCSE Grade: <strong class="text-success">B+ — 68 Points</strong></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Primary School -->
+                    <div class="acad-card hud-panel purple-glow">
+                        <div class="acad-card-header">
+                            <div class="acad-icon-wrap purple-icon"><i class="fa-solid fa-school"></i></div>
+                            <div>
+                                <span class="acad-level">PRIMARY SCHOOL — COMPLETED 2019</span>
+                                <h4 class="acad-name">Rabwao Primary School</h4>
+                                <span class="acad-location"><i class="fa-solid fa-location-dot"></i> Kenya</span>
+                            </div>
+                        </div>
+                        <div class="acad-body">
+                            <p>Completed the <strong>Kenya Certificate of Primary Education (KCPE)</strong> in 2019, achieving a commendable score of <strong>320 marks</strong> — placing among top-performing candidates and securing admission to secondary school.</p>
+                            <div class="acad-achievement">
+                                <i class="fa-solid fa-award" style="color:#c77dff;"></i>
+                                <span>KCPE Score: <strong style="color:#c77dff;">320 Marks</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leadership History -->
+            <div class="sub-section-block">
+                <h3 class="sub-section-heading"><i class="fa-solid fa-people-group text-success"></i> LEADERSHIP HISTORY</h3>
+                <div class="leadership-grid">
+
+                    <div class="leader-card hud-panel">
+                        <div class="leader-icon-wrap"><i class="fa-solid fa-microphone-lines"></i></div>
+                        <div class="leader-info">
+                            <span class="leader-org">MUHURU BAY INTER-SCHOOL DEBATE</span>
+                            <h4 class="leader-role">Overall Muhuru Bay Students Speaker</h4>
+                            <p class="leader-desc">Elected by peers as the overall representative speaker for Muhuru Bay students across inter-school debate competitions — demonstrating exceptional public speaking, argumentation, and leadership under pressure.</p>
+                            <span class="leader-badge debate-badge"><i class="fa-solid fa-trophy"></i> ELECTED POSITION</span>
+                        </div>
+                    </div>
+
+                    <div class="leader-card hud-panel">
+                        <div class="leader-icon-wrap cyan-leader-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+                        <div class="leader-info">
+                            <span class="leader-org">RABWAO PRIMARY SCHOOL</span>
+                            <h4 class="leader-role">School Speaker &amp; Class Representative</h4>
+                            <p class="leader-desc">Served as the school speaker, representing the student body in official capacities, and as class representative — coordinating between students and faculty, organizing academic activities, and advocating for student interests.</p>
+                            <span class="leader-badge"><i class="fa-solid fa-star"></i> DUAL LEADERSHIP ROLE</span>
+                        </div>
+                    </div>
+
+                    <div class="leader-card hud-panel">
+                        <div class="leader-icon-wrap purple-leader-icon"><i class="fa-brands fa-ethereum"></i></div>
+                        <div class="leader-info">
+                            <span class="leader-org">MERU UNIVERSITY OF SCIENCE AND TECHNOLOGY</span>
+                            <h4 class="leader-role">Active Blockchain Community Member</h4>
+                            <p class="leader-desc">An active and engaged member of the university's blockchain and Web3 community — participating in developer sessions, smart contract workshops, OKX campus outreach events, and collaborative research on decentralised technology.</p>
+                            <span class="leader-badge purple-leader-badge"><i class="fa-solid fa-link"></i> ACTIVE MEMBER</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================
+             TAB 03: TECHNICAL SKILLS & TOOLS
+             ======================================================== -->
+        <section id="tab-skills" role="tabpanel" aria-labelledby="nav-skills" class="section tab-panel">
+            <div class="section-header">
+                <h2 class="section-title"><span class="sec-num">03.</span> TECHNICAL_SKILLS &amp; STACK</h2>
+                <div class="header-line"></div>
+            </div>
+
+            <!-- Category Sub-Tabs for Skills -->
+            <div class="inner-tab-bar" role="tablist" aria-label="Skill Categories">
+                <button type="button" class="inner-tab-btn active" data-skill-filter="all">ALL DOMAINS</button>
+                <button type="button" class="inner-tab-btn" data-skill-filter="web">WEB DEVELOPMENT</button>
+                <button type="button" class="inner-tab-btn" data-skill-filter="cyber">CYBERSECURITY &amp; TOOLS</button>
+                <button type="button" class="inner-tab-btn" data-skill-filter="infra">DATABASES, OS &amp; DEV TOOLS</button>
+            </div>
+
+            <div class="skills-grid">
+                <!-- 1. Web Development -->
+                <div class="skill-category hud-panel green-glow" data-skill-group="web">
+                    <div class="panel-header">
+                        <span class="panel-title"><i class="fa-solid fa-code"></i> WEB DEVELOPMENT</span>
+                    </div>
+                    <div class="panel-body">
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">HTML5, CSS3 &amp; Modern JavaScript</span>
+                                <span class="skill-percentage">95%</span>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" style="width: 0%;" data-level="95%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">React &amp; Responsive UI</span>
+                                <span class="skill-percentage">88%</span>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" style="width: 0%;" data-level="88%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">Node.js Backend Systems</span>
+                                <span class="skill-percentage">88%</span>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" style="width: 0%;" data-level="88%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">PHP &amp; Secure Auth Flows</span>
+                                <span class="skill-percentage">86%</span>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" style="width: 0%;" data-level="86%"></div>
+                            </div>
+                        </div>
+                        <div class="tech-tag-row">
+                            <span class="tech-tag">HTML</span>
+                            <span class="tech-tag">CSS</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">PHP</span>
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Node.js</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Cybersecurity & Security Tools -->
+                <div class="skill-category hud-panel cyan-glow" data-skill-group="cyber">
+                    <div class="panel-header">
+                        <span class="panel-title"><i class="fa-solid fa-shield-halved"></i> CYBERSECURITY &amp; TOOLS</span>
+                    </div>
+                    <div class="panel-body">
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">Network Security Fundamentals</span>
+                                <span class="skill-percentage">90%</span>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" style="width: 0%;" data-level="90%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">Penetration Testing Basics</span>
+                                <span class="skill-percentage">86%</span>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" style="width: 0%;" data-level="86%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">Burp Suite (Web App Testing)</span>
+                                <span class="skill-percentage">85%</span>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" style="width: 0%;" data-level="85%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">Wireshark (Packet &amp; Network Analysis)</span>
+                                <span class="skill-percentage">88%</span>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" style="width: 0%;" data-level="88%"></div>
+                            </div>
+                        </div>
+                        <div class="tech-tag-row">
+                            <span class="tech-tag">Kali Linux</span>
+                            <span class="tech-tag">Burp Suite</span>
+                            <span class="tech-tag">Wireshark</span>
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Blockchain Security</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Databases, Operating Systems & Dev Tools -->
+                <div class="skill-category hud-panel purple-glow" data-skill-group="infra">
+                    <div class="panel-header">
+                        <span class="panel-title"><i class="fa-solid fa-server"></i> DATABASES, OS &amp; DEV TOOLS</span>
+                    </div>
+                    <div class="panel-body">
+                        <div class="skill-stack-group">
+                            <span class="stack-label"><i class="fa-solid fa-database"></i> DATABASES</span>
+                            <div class="tech-tag-row">
+                                <span class="tech-tag purple-tag">MySQL</span>
+                                <span class="tech-tag purple-tag">MongoDB</span>
+                            </div>
+                        </div>
+                        <div class="skill-stack-group">
+                            <span class="stack-label"><i class="fa-solid fa-desktop"></i> OPERATING SYSTEMS</span>
+                            <div class="tech-tag-row">
+                                <span class="tech-tag purple-tag">Kali Linux</span>
+                                <span class="tech-tag purple-tag">Ubuntu</span>
+                                <span class="tech-tag purple-tag">Windows</span>
+                            </div>
+                        </div>
+                        <div class="skill-stack-group">
+                            <span class="stack-label"><i class="fa-solid fa-wrench"></i> DEVELOPMENT TOOLS</span>
+                            <div class="tech-tag-row">
+                                <span class="tech-tag purple-tag">Git</span>
+                                <span class="tech-tag purple-tag">GitHub</span>
+                                <span class="tech-tag purple-tag">VS Code</span>
+                            </div>
+                        </div>
+                        <div class="skill-stack-group">
+                            <span class="stack-label"><i class="fa-brands fa-ethereum"></i> WEB3 &amp; BLOCKCHAIN FOCUS</span>
+                            <div class="tech-tag-row">
+                                <span class="tech-tag purple-tag">Solidity</span>
+                                <span class="tech-tag purple-tag">Smart Contract Auditing</span>
+                                <span class="tech-tag purple-tag">Ethers.js</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================
+             TAB 04: PROJECTS (With Category Filter Sub-Tabs)
+             ======================================================== -->
+        <section id="tab-projects" role="tabpanel" aria-labelledby="nav-projects" class="section tab-panel">
+            <div class="section-header">
+                <h2 class="section-title"><span class="sec-num">04.</span> PROJECT_ARCHIVE</h2>
+                <div class="header-line"></div>
+            </div>
+
+            <!-- Project Category Filter Tabs -->
+            <div class="inner-tab-bar" role="tablist" aria-label="Project Categories">
+                <button type="button" class="inner-tab-btn active" data-project-filter="all">ALL PROJECTS (8)</button>
+                <button type="button" class="inner-tab-btn" data-project-filter="security">SECURITY &amp; NETWORKING</button>
+                <button type="button" class="inner-tab-btn" data-project-filter="web">WEB DEVELOPMENT</button>
+                <button type="button" class="inner-tab-btn" data-project-filter="web3">WEB3 &amp; FORENSICS</button>
+            </div>
+
+            <div class="projects-grid">
+                <!-- Featured Project: TeleMedicSecure -->
+                <div class="project-card hud-panel" data-project-category="security web">
+                    <div class="project-banner cyan-banner">
+                        <i class="fa-solid fa-heart-pulse banner-icon"></i>
+                        <span class="project-tag">HEALTHTECH SECURITY // LIVE</span>
+                    </div>
+                    <div class="panel-body">
+                        <h3 class="project-title">TeleMedicSecure System</h3>
+                        <p class="project-desc">
+                            A security-first telemedicine web platform designed to safeguard sensitive patient consultations, medical records, and clinical workflows through encrypted data handling, role-based access control, and resilient full-stack architecture.
+                        </p>
+                        <div class="project-tech">
+                            <span>Web Security</span>
+                            <span>Full-Stack</span>
+                            <span>Access Control</span>
+                            <span>Vercel</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://telemedicsecure.vercel.app" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="Live TeleMedicSecure Site"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Site</a>
+                            <a href="https://github.com/richard254120" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="GitHub Repository"><i class="fa-brands fa-github"></i> GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CV Project 1: Secure Login System -->
+                <div class="project-card hud-panel" data-project-category="security web">
+                    <div class="project-banner green-banner">
+                        <i class="fa-solid fa-lock banner-icon"></i>
+                        <span class="project-tag">WEB SECURITY // FEATURED</span>
+                    </div>
+                    <div class="panel-body">
+                        <h3 class="project-title">Secure Login System</h3>
+                        <p class="project-desc">
+                            Built an authentication system with password hashing and secure session management. Applied core web security practices to protect user credentials and sessions.
+                        </p>
+                        <div class="project-tech">
+                            <span>PHP</span>
+                            <span>MySQL</span>
+                            <span>Password Hashing</span>
+                            <span>Session Security</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/richard254120" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="GitHub Repository"><i class="fa-brands fa-github"></i> GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CV Project 2: Network Scanner Tool -->
+                <div class="project-card hud-panel" data-project-category="security">
+                    <div class="project-banner">
+                        <i class="fa-solid fa-network-wired banner-icon"></i>
+                        <span class="project-tag">NETWORK RECON // FEATURED</span>
+                    </div>
+                    <div class="panel-body">
+                        <h3 class="project-title">Network Scanner Tool</h3>
+                        <p class="project-desc">
+                            Developed a script that scans local networks and detects active hosts. Strengthened practical understanding of network reconnaissance and defence.
+                        </p>
+                        <div class="project-tech">
+                            <span>Python</span>
+                            <span>Network Recon</span>
+                            <span>Host Discovery</span>
+                            <span>Kali Linux</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/richard254120" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="GitHub Repository"><i class="fa-brands fa-github"></i> GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CV Project 3: Personal Portfolio Website -->
+                <div class="project-card hud-panel" data-project-category="web">
+                    <div class="project-banner cyan-banner">
+                        <i class="fa-solid fa-globe banner-icon"></i>
+                        <span class="project-tag">WEB DEV // LIVE</span>
+                    </div>
+                    <div class="panel-body">
+                        <h3 class="project-title">Personal Portfolio Website</h3>
+                        <p class="project-desc">
+                            Designed and deployed a responsive website showcasing web projects and security write-ups, complete with an interactive cyber-terminal and tabbed profile console.
+                        </p>
+                        <div class="project-tech">
+                            <span>HTML</span>
+                            <span>CSS</span>
+                            <span>JavaScript</span>
+                            <span>Vercel</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://portfolio-self-six-lif9k7xurv.vercel.app" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="Live Portfolio"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Site</a>
+                            <a href="https://github.com/richard254120" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="GitHub Repository"><i class="fa-brands fa-github"></i> Source</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4: BlockAudit Scan -->
+                <div class="project-card hud-panel" data-project-category="web3 security">
+                    <div class="project-banner">
+                        <i class="fa-solid fa-shield-halved banner-icon"></i>
+                        <span class="project-tag">CYBER-FORENSICS</span>
+                    </div>
+                    <div class="panel-body">
+                        <h3 class="project-title">BlockAudit Scan</h3>
+                        <p class="project-desc">
+                            An automated security auditing parser developed in Python and Node.js that checks Solidity files for common vulnerabilities (reentrancy, integer overflows, gas limit issues).
+                        </p>
+                        <div class="project-tech">
+                            <span>Solidity</span>
+                            <span>Python</span>
+                            <span>Node.js</span>
+                            <span>Regex</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/richard254120" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="GitHub Repository"><i class="fa-brands fa-github"></i> Source</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5: Decentralized Vault -->
+                <div class="project-card hud-panel" data-project-category="web3">
+                    <div class="project-banner cyan-banner">
+                        <i class="fa-brands fa-ethereum banner-icon"></i>
+                        <span class="project-tag">WEB3 / DEFI</span>
+                    </div>
+                    <div class="panel-body">
+                        <h3 class="project-title">Decentralized Vault</h3>
+                        <p class="project-desc">
+                            A client-side end-to-end encrypted storage solution utilizing IPFS for distributed file indexing and Solidity smart contracts for managing access lists cryptographically.
+                        </p>
+                        <div class="project-tech">
+                            <span>React</span>
+                            <span>Ethers.js</span>
+                            <span>Solidity</span>
+                            <span>IPFS</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/richard254120" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="GitHub Repository"><i class="fa-brands fa-github"></i> Source</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 6: EtherTrace Forensics -->
+                <div class="project-card hud-panel" data-project-category="web3 security">
+                    <div class="project-banner purple-banner">
+                        <i class="fa-solid fa-magnifying-glass-chart banner-icon"></i>
+                        <span class="project-tag">DIGITAL FORENSICS</span>
+                    </div>
+                    <div class="panel-body">
+                        <h3 class="project-title">EtherTrace Forensics</h3>
+                        <p class="project-desc">
+                            Visual tracking utility designed to map and dissect Ethereum wallet interactions, highlighting flows of suspicious activity, mixing protocols, and high-frequency token transfers.
+                        </p>
+                        <div class="project-tech">
+                            <span>JavaScript</span>
+                            <span>D3.js</span>
+                            <span>Etherscan API</span>
+                            <span>Node.js</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/richard254120" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="GitHub Repository"><i class="fa-brands fa-github"></i> Source</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 7: Secured Admin Hub -->
+                <div class="project-card hud-panel" data-project-category="web security">
+                    <div class="project-banner green-banner">
+                        <i class="fa-solid fa-gears banner-icon"></i>
+                        <span class="project-tag">SECURE FULLSTACK</span>
+                    </div>
+                    <div class="panel-body">
+                        <h3 class="project-title">Secured Admin Hub</h3>
+                        <p class="project-desc">
+                            A highly optimized administrative portal built with custom JWT authorization, rate-limiting, protection from SQLi/XSS, and biometric authentication using WebAuthn standard APIs.
+                        </p>
+                        <div class="project-tech">
+                            <span>React</span>
+                            <span>Express</span>
+                            <span>MySQL</span>
+                            <span>WebAuthn</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/richard254120" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="GitHub Repository"><i class="fa-brands fa-github"></i> Source</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================
+             TAB 05: EVENTS & COMMUNITY GALLERY
+             ======================================================== -->
+        <section id="tab-events" role="tabpanel" aria-labelledby="nav-events" class="section tab-panel">
+            <div class="section-header">
+                <h2 class="section-title"><span class="sec-num">05.</span> EVENTS &amp; COMMUNITY</h2>
+                <div class="header-line"></div>
+            </div>
+
+            <p class="events-intro">
+                Active participation across Kenya's developer, cybersecurity, and Web3 ecosystem — including <strong>DevFest Nairobi</strong>, <strong>Zcash East Africa</strong>, <strong>OKX &amp; Tether</strong>, <strong>Dev3Pack</strong>, and <strong>HackNight</strong> builder sessions.
+            </p>
+
+            <!-- Event Category Filter Tabs -->
+            <div class="inner-tab-bar" role="tablist" aria-label="Event Categories">
+                <button type="button" class="inner-tab-btn active" data-event-filter="all">ALL EVENTS (15)</button>
+                <button type="button" class="inner-tab-btn" data-event-filter="devfest">DEVFEST &amp; ZCASH</button>
+                <button type="button" class="inner-tab-btn" data-event-filter="okx">OKX &amp; TETHER</button>
+                <button type="button" class="inner-tab-btn" data-event-filter="hacknight">HACKNIGHT &amp; DEV3PACK</button>
+            </div>
+
+            <div class="events-gallery-grid">
+                <!-- DevFest & Zcash -->
+                <article class="event-card hud-panel" data-event-category="devfest">
+                    <div class="event-img-wrap">
+                        <img src="assets/WhatsApp Image 2026-11-27 at 09.51.45.jpeg" alt="Richard Oguda at DevFest Nairobi 2026 wearing Zcash East Africa shirt" loading="lazy">
+                        <span class="event-badge">DEVFEST &amp; ZCASH</span>
+                    </div>
+                    <div class="event-caption">
+                        <h3>DevFest Nairobi 2026 × Zcash East Africa</h3>
+                        <p>Representing Zcash East Africa ("Privacy is normal") at Google Developer Group's DevFest Nairobi.</p>
+                    </div>
+                </article>
+
+                <article class="event-card hud-panel" data-event-category="devfest">
+                    <div class="event-img-wrap">
+                        <img src="assets/WhatsApp Image 2026-11-27 at 09.51.46.jpeg" alt="DevFest Nairobi community selfie at iHUB" loading="lazy">
+                        <span class="event-badge">DEVFEST NAIROBI</span>
+                    </div>
+                    <div class="event-caption">
+                        <h3>DevFest Nairobi Community Meetup</h3>
+                        <p>Connecting with fellow engineers, security enthusiasts, and community builders at iHUB.</p>
+                    </div>
+                </article>
+
+                <article class="event-card hud-panel" data-event-category="devfest">
+                    <div class="event-img-wrap">
+                        <img src="assets/WhatsApp Image 2026-11-27 at 09.51.47.jpeg" alt="DevFest Nairobi 2026 group photo" loading="lazy">
+                        <span class="event-badge">DEVFEST NAIROBI</span>
+                    </div>
+                    <div class="event-caption">
+                        <h3>DevFest Nairobi 2026 Cohort</h3>
+                        <p>Group photo with GDG Nairobi attendees and speakers at the main Google for Developers hall.</p>
+                    </div>
+                </article>
+
+                <article class="event-card hud-panel" data-event-category="devfest">
+                    <div class="event-img-wrap">
+                        <img src="assets/WhatsApp Image 2026-11-27 at 09.51.47(2).jpeg" alt="DevFest Nairobi panel session" loading="lazy">
+                        <span class="event-badge">DEVFEST NAIROBI</span>
+                    </div>
+                    <div class="event-caption">
+                        <h3>DevFest Technical Panel Session</h3>
+                        <p>Attending engineering and developer ecosystem panels during DevFest Nairobi.</p>
+                    </div>
+                </article>
+
+                <!-- OKX & Tether -->
+                <article class="event-card hud-panel" data-event-category="okx">
+                    <div class="event-img-wrap">
+                        <img src="assets/WhatsApp Image 2026-11-27 at 09.51.40.jpeg" alt="OKX and Tether campus event team" loading="lazy">
+                        <span class="event-badge cyan-badge">OKX &amp; TETHER</span>
+                    </div>
+                    <div class="event-caption">
+                        <h3>OKX × Tether Web3 Campus Event</h3>
+                        <p>With the OKX campus team exploring digital assets, stablecoin infrastructure, and Web3 adoption.</p>
+                    </div>
+                </article>
+
+                <article class="event-card hud-panel" data-event-category="okx">
+                    <div class="event-img-wrap">
+                        <img src="assets/WhatsApp Image 2026-11-27 at 09.51.41.jpeg" alt="Richard Oguda in OKX shirt at Tether backdrop" loading="lazy">
+                        <span class="event-badge cyan-badge">OKX &amp; TETHER</span>
+                    </div>
+                    <div class="event-caption">
+                        <h3>OKX Ambassador Spotlight</h3>
+                        <p>Representing OKX at the Tether Web3 &amp; blockchain education outreach event.</p>
+                    </div>
+                </article>
+
+                <article class="event-card hud-panel" data-event-category="okx">
+                    <div class="event-img-wrap">
+                        <img src="assets/WhatsApp Image 2026-11-27 at 09.51.44.jpeg" alt="OKX live market walkthrough on campus" loading="lazy">
+                        <span class="event-badge cyan-badge">OKX EVENT</span>
+                    </div>
+                    <div class="event-caption">
+                        <h3>OKX Campus Workshop Session</h3>
+                        <p>Presenting Web3 security, exchange fundamentals, and blockchain literacy to students.</p>
+                    </div>
+                </article>
+
+                <article class="event-card hud-panel" data-event-category="okx">
+                    <div class="event-img-wrap">
+                        <img src="assets/WhatsApp Image 2026-11-27 at 09.51.45(1).jpeg" alt="OKX team at Meru University of Science and Technology" loading="lazy">
+                        <span class="event-badge cyan-badge">OKX @ MUST</span>
+                    </div>
+                    <div class="event-caption">
+                        <h3>OKX Outreach at Meru University</h3>
+                        <p>Full OKX campus team addressing students at Meru University of Science and Technology.</p>
+                    </div>
+                </article>
+
+                <!-- HackNight & Dev3Pack -->
+                <article class="event-card hud-panel" data-event-category="hacknight">
+                    <div class="event-img-wrap event-video-wrap">
+                        <video src="assets/video.mp4" muted loop playsinline preload="metadata"></video>
+                        <span class="event-badge purple-event-badge">HACKNIGHT VIDEO</span>
+                        <span class="video-play-indicator" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
+                    </div>
+                    <div class="event-caption">
+                        <h3>HackNight @ Meru University Innovation Center</h3>
+                        <p>A night of coding at the Meru University Innovation Center — building, collaborating, and shipping solutions during HackNight.</p>
+                    </div>
+                </article>
+
+                <article class="event-card hud-panel" data-event-category="hacknight">
+                    <div class="event-img-wrap">
+                        <img src="assets/WhatsApp Image 2026-11-27 at 09.51.48(1).jpeg" alt="Coding on laptop during HackNight and Dev3Pack session" loading="lazy">
+                        <span class="event-badge purple-event-badge">HACKNIGHT / DEV3PACK</span>
+                    </div>
+                    <div class="event-caption">
+                        <h3>Hands-On Builder Session</h3>
+                        <p>Deep-focus coding and debugging during campus HackNight &amp; Dev3Pack workshops.</p>
+                    </div>
+                </article>
+
+                <article class="event-card hud-panel" data-event-category="hacknight">
+                    <div class="event-img-wrap">
+                        <img src="assets/WhatsApp Image 2026-11-27 at 09.51.49(1).jpeg" alt="Evening HackNight coding session" loading="lazy">
+                        <span class="event-badge purple-event-badge">HACKNIGHT</span>
+                    </div>
+                    <div class="event-caption">
+                        <h3>Evening HackNight Sprint</h3>
+                        <p>Collaborative late-evening hacking, prototyping, and peer code reviews with student developers.</p>
+                    </div>
+                </article>
+
+                <article class="event-card hud-panel" data-event-category="hacknight">
+                    <div class="event-img-wrap">
+                        <img src="assets/WhatsApp Image 2026-11-27 at 09.51.48.jpeg" alt="HackNight and Dev3Pack auditorium session" loading="lazy">
+                        <span class="event-badge purple-event-badge">DEV3PACK</span>
+                    </div>
+                    <div class="event-caption">
+                        <h3>Dev3Pack &amp; Tech Community Forum</h3>
+                        <p>Attending technical talks and Web3/security developer sessions on campus.</p>
+                    </div>
+                </article>
+
+                <article class="event-card hud-panel" data-event-category="hacknight">
+                    <div class="event-img-wrap">
+                        <img src="assets/WhatsApp Image 2026-11-27 at 09.51.49.jpeg" alt="Sui Campus Hacks delegation trip" loading="lazy">
+                        <span class="event-badge purple-event-badge">CAMPUS HACKS</span>
+                    </div>
+                    <div class="event-caption">
+                        <h3>Sui Campus Hacks Delegation</h3>
+                        <p>Traveling with fellow student builders for regional Web3 hackathon and builder meetups.</p>
+                    </div>
+                </article>
+
+                <article class="event-card hud-panel" data-event-category="hacknight">
+                    <div class="event-img-wrap">
+                        <img src="assets/WhatsApp Image 2026-11-27 at 09.51.48(2).jpeg" alt="Developer community group outside campus" loading="lazy">
+                        <span class="event-badge purple-event-badge">DEV3PACK</span>
+                    </div>
+                    <div class="event-caption">
+                        <h3>Builder Community Cohort</h3>
+                        <p>Post-session group photo with student developers and Web3 builders.</p>
+                    </div>
+                </article>
+
+                <article class="event-card hud-panel" data-event-category="hacknight">
+                    <div class="event-img-wrap">
+                        <img src="assets/WhatsApp Image 2026-11-27 at 09.51.47(1).jpeg" alt="Tech community visit at Kenya Methodist University" loading="lazy">
+                        <span class="event-badge purple-event-badge">CAMPUS TOUR</span>
+                    </div>
+                    <div class="event-caption">
+                        <h3>KeMU Campus Tech Visit</h3>
+                        <p>Inter-university tech community visit at Kenya Methodist University (KeMU).</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ========================================================
+             TAB 06: INTERACTIVE TERMINAL
+             ======================================================== -->
+        <section id="tab-terminal" role="tabpanel" aria-labelledby="nav-terminal" class="section tab-panel">
+            <div class="section-header">
+                <h2 class="section-title"><span class="sec-num">06.</span> INTERACTIVE_SHELL</h2>
+                <div class="header-line"></div>
+            </div>
+
+            <div class="hud-panel terminal-window">
+                <div class="terminal-header">
+                    <div class="terminal-buttons">
+                        <span class="t-btn close-btn"></span>
+                        <span class="t-btn minimize-btn"></span>
+                        <span class="t-btn maximize-btn"></span>
+                    </div>
+                    <div class="terminal-title">richard@must-forensics-node:~</div>
+                    <div class="terminal-connection-indicator">
+                        <span class="pulse-indicator"></span> SSH : ENCRYPTED
+                    </div>
+                </div>
+
+                <div class="terminal-body" id="terminal-output">
+                    <div class="terminal-line">[+] OGUDASec Shell Initialization: COMPLETE</div>
+                    <div class="terminal-line">[+] Identity: Richard Oguda | Co-Founder &amp; COO @ Axxspace</div>
+                    <div class="terminal-line">[+] Node: MUST_Computer_Security_&_Forensics</div>
+                    <div class="terminal-line">---------------------------------------------------------</div>
+                    <div class="terminal-line">Welcome, investigator. Enter a command to inspect this profile:</div>
+                    <div class="terminal-line text-accent">Type 'help' to view available system commands.</div>
+                    <div class="terminal-line">&nbsp;</div>
+                </div>
+
+                <div class="terminal-input-line">
+                    <span class="terminal-prompt">guest@oguda-node:~$</span>
+                    <input type="text" id="terminal-input" autocomplete="off" placeholder="Type a command (try: help, whoami, certs, projects)...">
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================
+             TAB 07: CONTACT
+             ======================================================== -->
+        <section id="tab-contact" role="tabpanel" aria-labelledby="nav-contact" class="section tab-panel">
+            <div class="section-header">
+                <h2 class="section-title"><span class="sec-num">07.</span> CONNECT_PORT</h2>
+                <div class="header-line"></div>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-details hud-panel">
+                    <div class="panel-header">
+                        <span class="panel-title">// COMMUNICATIONS_MODULE</span>
+                    </div>
+                    <div class="panel-body">
+                        <p class="contact-lead-text">
+                            Interested in collaborating on secure web applications, ethical hacking research, Axxspace digital products, or blockchain security? Reach out directly or transmit an encrypted dispatch.
+                        </p>
+                        <div class="contact-info-list">
+                            <div class="info-item">
+                                <i class="fa-solid fa-envelope info-icon"></i>
+                                <div>
+                                    <span class="info-label">EMAIL DISPATCH</span>
+                                    <a href="mailto:ogudarichard254@gmail.com" class="info-value">ogudarichard254@gmail.com</a>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <i class="fa-solid fa-phone info-icon"></i>
+                                <div>
+                                    <span class="info-label">DIRECT LINE</span>
+                                    <a href="tel:+254796740883" class="info-value">+254 796 740 883</a>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <i class="fa-solid fa-location-dot info-icon"></i>
+                                <div>
+                                    <span class="info-label">LOCATION</span>
+                                    <span class="info-value">Migori, Kenya</span>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <i class="fa-solid fa-graduation-cap info-icon"></i>
+                                <div>
+                                    <span class="info-label">ACADEMIC AFFILIATION</span>
+                                    <span class="info-value">Meru University of Science and Technology</span>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <i class="fa-solid fa-globe info-icon"></i>
+                                <div>
+                                    <span class="info-label">LIVE PORTFOLIO</span>
+                                    <a href="https://portfolio-self-six-lif9k7xurv.vercel.app" target="_blank" rel="noopener noreferrer" class="info-value">portfolio-self-six-lif9k7xurv.vercel.app</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Social matrix -->
+                        <div class="social-matrix">
+                            <a href="https://github.com/richard254120" target="_blank" rel="noopener noreferrer" class="social-node" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                            <a href="https://www.linkedin.com/in/richard-oguda-8b3024390" target="_blank" rel="noopener noreferrer" class="social-node" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                            <a href="mailto:ogudarichard254@gmail.com" class="social-node" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+                            <a href="tel:+254796740883" class="social-node" aria-label="Phone"><i class="fa-solid fa-phone"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form terminal representation -->
+                <div class="contact-form-container hud-panel">
+                    <div class="panel-header">
+                        <span class="panel-title">// CRYPTO_MESSAGE_TRANSMITTER</span>
+                    </div>
+                    <div class="panel-body">
+                        <form id="secure-contact-form" class="cyber-form" novalidate>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="form-name">SENDER_NAME</label>
+                                    <input type="text" id="form-name" required placeholder="John Doe">
+                                    <div class="form-error" id="name-error">NAME_REQUIRED</div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="form-email">SENDER_EMAIL</label>
+                                    <input type="email" id="form-email" required placeholder="name@domain.com">
+                                    <div class="form-error" id="email-error">INVALID_EMAIL_ADDRESS</div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="form-subject">DISPATCH_SUBJECT</label>
+                                <input type="text" id="form-subject" required placeholder="Collaboration / Security / Web Dev">
+                                <div class="form-error" id="subject-error">SUBJECT_REQUIRED</div>
+                            </div>
+                            <div class="form-group">
+                                <label for="form-message">PAYLOAD_MESSAGE</label>
+                                <textarea id="form-message" required rows="5" placeholder="Enter transmission packet payload..."></textarea>
+                                <div class="form-error" id="message-error">EMPTY_PAYLOAD_NOT_ALLOWED</div>
+                            </div>
+
+                            <!-- Integrity Verification module -->
+                            <div class="crypto-verification-panel" id="crypto-panel">
+                                <div class="verification-header">
+                                    <span>INTEGRITY_CHECK_REQUIRED</span>
+                                </div>
+                                <div class="verification-body">
+                                    <p class="crypto-desc">Verify packet payload transmission integrity by generating cryptographic handshakes.</p>
+                                    <button type="button" class="btn btn-secondary btn-full" id="btn-verify-crypto">
+                                        <i class="fa-solid fa-fingerprint"></i> INITIATE INTEGRITY CHECK
+                                    </button>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-full disabled" id="btn-submit-dispatch" disabled>
+                                <i class="fa-solid fa-paper-plane"></i> TRANSMIT PACKET
+                            </button>
+                        </form>
+
+                        <!-- Encryption Overlay Simulation -->
+                        <div class="encryption-simulation" id="encryption-overlay">
+                            <div class="enc-box">
+                                <div class="enc-title">ENCRYPTING DATA PACKETS</div>
+                                <div class="enc-bars">
+                                    <div class="bar-fill" id="enc-progress-bar"></div>
+                                </div>
+                                <div class="enc-status" id="enc-status-text">INITIALIZING AES-256 GCM...</div>
+                                <div class="enc-output-lines" id="enc-output"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- HUD Footer -->
+    <footer class="hud-footer">
+        <div class="footer-left">
+            <span>© 2026 RICHARD OGUDA.</span>
+        </div>
+        <div class="footer-center">
+            <span>AXXSPACE_COO // MUST_SECURITY_&_FORENSICS</span>
+        </div>
+        <div class="footer-right">
+            <span>LOC: MIGORI, KENYA</span>
+        </div>
+    </footer>
+
+    <!-- Event Image Lightbox Modal -->
+    <div id="event-lightbox" class="event-lightbox" role="dialog" aria-modal="true" aria-label="Event photo preview">
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">&times;</button>
+        <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous photo"><i class="fa-solid fa-chevron-left"></i></button>
+        <div class="lightbox-content">
+            <img id="lightbox-img" src="" alt="">
+            <video id="lightbox-video" controls playsinline style="display: none;"></video>
+            <div class="lightbox-meta">
+                <span id="lightbox-badge" class="event-badge"></span>
+                <h3 id="lightbox-title"></h3>
+                <p id="lightbox-desc"></p>
+            </div>
+        </div>
+        <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next photo"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
